@@ -1,1 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treat Quest - Join the Beta</title>
+    <meta name="description" content="Join the Treat Quest beta and turn your daily walks into rewarding adventures">
+    
+    <!-- Favicon - You'll need to upload your iOS app icon as favicon.png -->
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: #424240;
+            background: linear-gradient(135deg, #377559 0%, #Fa962c 50%, #7ac7d4 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            color: #FDFCE9;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: white;
+            border-radius: 30px;
+            padding: 10px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .tagline {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Signup Card */
+        .signup-card {
+            background: white;
+            border-radius: 24px;
+            padding: 50px;
+            max-width: 600px;
+            margin: 0 auto 60px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .signup-card h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 32px;
+            color: #377559;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .signup-card p {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            color: #377559;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 18px 24px;
+            font-size: 16px;
+            font-family: 'Lato', sans-serif;
+            border: 2px solid #95c47f;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #377559;
+            box-shadow: 0 0 0 4px rgba(55, 117, 89, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #FDFCE9;
+            background: linear-gradient(to bottom, #377559, #4d9669);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(55, 117, 89, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(55, 117, 89, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Messages */
+        .message {
+            padding: 16px 24px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-family: 'Lato', sans-serif;
+            font-size: 16px;
+            display: none;
+        }
+
+        .message.success {
+            background: rgba(149, 196, 127, 0.2);
+            border: 2px solid #95c47f;
+            color: #377559;
+            display: block;
+        }
+
+        .message.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid #ef4444;
+            color: #dc2626;
+            display: block;
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: #377559;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            text-align: center;
+            padding: 60px 20px;
+            color: #FDFCE9;
+        }
+
+        .contact h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .contact a {
+            color: #F2c54a;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact a:hover {
+            color: #Fa962c;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(253, 252, 233, 0.8);
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            .tagline {
+                font-size: 18px;
+            }
+
+            .signup-card {
+                padding: 30px 20px;
+            }
+
+            .signup-card h2 {
+                font-size: 24px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="logo">
+                <!-- Replace with your actual logo/icon -->
+                <img src="/favicon.png" alt="Treat Quest Logo">
+            </div>
+            <h1>Join the Treat Quest Beta!</h1>
+            <p class="tagline">Turn your daily walks into rewarding adventures</p>
+        </div>
+
+        <!-- Signup Form -->
+        <div class="signup-card">
+            <h2>Get Early Access</h2>
+            <p>Be among the first to discover amazing treats on your walking adventures. Sign up for beta access today!</p>
+            
+            <form id="betaForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="your.email@example.com" 
+                        required
+                    >
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Join the Beta
+                </button>
+
+                <div id="successMessage" class="message success" style="display: none;">
+                    🎉 Thank you! We'll be in touch soon with your beta access.
+                </div>
+
+                <div id="errorMessage" class="message error" style="display: none;">
+                    ⚠️ Something went wrong. Please try again or email us directly.
+                </div>
+            </form>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🚶‍♂️</div>
+                <h3>Track Your Walks</h3>
+                <p>Turn every step into progress toward delicious rewards</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🍰</div>
+                <h3>Discover Local Treats</h3>
+                <p>Find the best coffee, ice cream, and sweet spots nearby</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Earn Achievements</h3>
+                <p>Complete quests and unlock special badges and rewards</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Compete with Friends</h3>
+                <p>Share your adventures and climb the leaderboards</p>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact">
+            <h3>Questions?</h3>
+            <p>Reach out to our team</p>
+            <a href="mailto:hello@treatquest.app">hello@treatquest.app</a>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2025 Treat Quest. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Form submission handling
+        const form = document.getElementById('betaForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            
+            // Hide previous messages
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            // OPTION 1: Use Formspree (Replace YOUR_FORM_ID with your actual Formspree form ID)
+            // Sign up at https://formspree.io and create a form, then replace the URL below
+            try {
+                const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email: email })
+                });
+
+                if (response.ok) {
+                    successMessage.style.display = 'block';
+                    form.reset();
+                } else {
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                errorMessage.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Join the Beta';
+            }
+
+            /* OPTION 2: Use EmailJS (Alternative)
+            // Sign up at https://www.emailjs.com and replace the IDs below
+            emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', {
+                email: email,
+                to_email: 'hello@treatquest.app'
+            })
+            .then(() => {
+                successMessage.style.display = 'block';
+                form.reset();
+            })
+            .catch(() => {
+                errorMessage.style.display = 'block';
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Join the Beta';
+            });
+            */
+        });
+    </script>
+</body>
+</html>
 
